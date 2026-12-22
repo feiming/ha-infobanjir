@@ -1,0 +1,75 @@
+# Infobanjir dashboard card — works for whatever states/rivers/stations you picked.
+# Dashboard → Edit → Add card → Manual → paste.
+type: markdown
+title: 🌊 River water level
+content: |
+  {% set icon = {'normal':'🟢','alert':'🟡','warning':'🟠','danger':'🔴','offline':'⚫'} %}
+  {% set rank = ['danger','warning','alert','normal','offline'] %}
+  {% set lv = integration_entities('infobanjir') | select('search', '_water_level$') | list %}
+  {% if lv | count == 0 %}
+  <ha-alert alert-type="info">No Infobanjir stations yet. Add the integration under Settings → Devices & services.</ha-alert>
+  {% else %}
+  {% set above = lv | select('is_state_attr', 'status', 'alert') | list
+               + lv | select('is_state_attr', 'status', 'warning') | list
+               + lv | select('is_state_attr', 'status', 'danger') | list %}
+  {% if above | count == 0 %}
+  <ha-alert alert-type="success">All {{ lv | count }} stations are at normal level.</ha-alert>
+  {% else %}
+  <ha-alert alert-type="warning">{{ above | count }} of {{ lv | count }} stations above normal.</ha-alert>
+  {% endif %}
+
+  | | Station | Level | Danger |
+  |:-:|:--|--:|--:|
+  {%- for r in rank %}
+  {%- for e in lv | sort if state_attr(e, 'status') == r %}
+  | {{ icon[r] }} | {{ state_attr(e, 'friendly_name') | replace(' Water level', '') }}<br><sub>{{ state_attr(e, 'district') }}, {{ state_attr(e, 'state') }} · {{ (state_attr(e, 'last_reading') or '')[11:16] }}</sub> | **{{ states(e) }} m** | {{ state_attr(e, 'danger_level') }} m |
+  {%- endfor %}
+  {%- endfor %}
+  {% endif %}
+
+# ---------------------------------------------------------------------------
+# Rainfall card — paste as a second Manual card.
+---
+type: markdown
+title: 🌧️ Rainfall
+content: |
+  {% set icon = {'very_heavy':'🟥','heavy':'🟧','moderate':'🟨','light':'🟦','none':'⬜','offline':'⚫'} %}
+  {% set rank = ['very_heavy','heavy','moderate','light','none','offline'] %}
+  {% set rt = integration_entities('infobanjir') | select('search', '_rainfall_today$') | list %}
+  {% if rt | count == 0 %}
+  <ha-alert alert-type="info">No rain gauges yet. Choose some under Settings → Devices & services → Public Infobanjir → Configure.</ha-alert>
+  {% else %}
+  {% set wet = rt | reject('is_state_attr', 'intensity', 'none') | reject('is_state_attr', 'intensity', 'offline') | list %}
+  {% if wet | count == 0 %}
+  <ha-alert alert-type="success">No rain in the last hour at {{ rt | count }} stations.</ha-alert>
+  {% else %}
+  <ha-alert alert-type="warning">Raining now at {{ wet | count }} of {{ rt | count }} stations.</ha-alert>
+  {% endif %}
+
+  | | Station | Last hour | Today |
+  |:-:|:--|--:|--:|
+  {%- for r in rank %}
+  {%- for e in rt | sort if state_attr(e, 'intensity') == r %}
+  {%- set h = e | replace('_rainfall_today', '_rainfall_last_hour') %}
+  | {{ icon[r] }} | {{ state_attr(e, 'friendly_name') | replace(' rain gauge Rainfall today', '') }}<br><sub>{{ state_attr(e, 'district') }}, {{ state_attr(e, 'state') }} · {{ (state_attr(e, 'last_reading') or '')[11:16] }}</sub> | **{{ states(h) }} mm** | {{ states(e) }} mm |
+  {%- endfor %}
+  {%- endfor %}
+  {% endif %}
+
+# ---------------------------------------------------------------------------
+# MET Malaysia weather warnings — paste as a third Manual card (put it on top).
+---
+type: markdown
+content: |
+  {% set kind = {'warning':'warning','alert':'warning','severe':'error','danger':'error'} %}
+  {% set ww = integration_entities('infobanjir') | select('search', '_weather_warning$') | list %}
+  {% set ns = namespace(n=0) %}
+  {% for e in ww %}
+  {% for w in state_attr(e, 'warnings') or [] %}
+  {% set ns.n = ns.n + 1 %}
+  <ha-alert alert-type="{{ kind[w.level] }}" title="{{ w.title }}{{ ' (' ~ w.level | capitalize ~ ')' if w.level != 'warning' }}">{{ w.text }}<br><sub>Until {{ as_timestamp(w.valid_to) | timestamp_custom('%a %d %b, %H:%M') }}{{ '' if w.in_force_now else ' · starts ' ~ as_timestamp(w.valid_from) | timestamp_custom('%a %d %b, %H:%M') }} · MET Malaysia</sub></ha-alert>
+  {% endfor %}
+  {% endfor %}
+  {% if ns.n == 0 %}
+  <ha-alert alert-type="success">No MET Malaysia weather warnings for your states.</ha-alert>
+  {% endif %}

@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose states",
+        "description": "Pick one or more states. River level and rainfall data come from publicinfobanjir.water.gov.my (JPS Malaysia).",
+        "data": {
+          "states": "States"
+        }
+      },
+      "locations": {
+        "title": "Choose rivers and stations",
+        "description": "Found {levels} water level stations and {rain} rainfall stations. Pick any mix: whole rivers, single river stations, whole districts for rainfall, or single rain gauges. You can change this later with Configure.",
+        "data": {
+          "basins": "River level – whole rivers",
+          "stations": "River level – single stations",
+          "rain_districts": "Rainfall – whole districts",
+          "rain_stations": "Rainfall – single stations",
+          "weather_warnings": "MET Malaysia weather warnings (rain, thunderstorms) for these states",
+          "sea_warnings": "Also include sea warnings (strong winds, rough seas)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach publicinfobanjir.water.gov.my. Try again in a minute.",
+      "no_state": "Pick at least one state.",
+      "nothing_selected": "Pick at least one river, station, district or rain gauge, or turn on weather warnings.",
+      "stations_unavailable": "Couldn't load stations from publicinfobanjir.water.gov.my right now. You can still turn on weather warnings, or go back and try again later."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose states",
+        "description": "Add or remove states.",
+        "data": {
+          "states": "States"
+        }
+      },
+      "locations": {
+        "title": "Choose rivers and stations",
+        "description": "Found {levels} water level stations and {rain} rainfall stations. Pick any mix: whole rivers, single river stations, whole districts for rainfall, or single rain gauges.",
+        "data": {
+          "basins": "River level – whole rivers",
+          "stations": "River level – single stations",
+          "rain_districts": "Rainfall – whole districts",
+          "rain_stations": "Rainfall – single stations",
+          "weather_warnings": "MET Malaysia weather warnings (rain, thunderstorms) for these states",
+          "sea_warnings": "Also include sea warnings (strong winds, rough seas)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach publicinfobanjir.water.gov.my. Try again in a minute.",
+      "no_state": "Pick at least one state.",
+      "nothing_selected": "Pick at least one river, station, district or rain gauge, or turn on weather warnings.",
+      "stations_unavailable": "Couldn't load stations from publicinfobanjir.water.gov.my right now. You can still turn on weather warnings, or go back and try again later."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_level": {
+        "name": "Water level"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "normal": "Normal",
+          "alert": "Alert",
+          "warning": "Warning",
+          "danger": "Danger",
+          "offline": "Offline"
+        }
+      },
+      "above_normal": {
+        "name": "Stations above normal"
+      },
+      "rain_today": {
+        "name": "Rainfall today"
+      },
+      "rain_last_hour": {
+        "name": "Rainfall last hour"
+      },
+      "rain_intensity": {
+        "name": "Rain intensity",
+        "state": {
+          "none": "No rain",
+          "light": "Light",
+          "moderate": "Moderate",
+          "heavy": "Heavy",
+          "very_heavy": "Very heavy",
+          "offline": "Offline"
+        }
+      },
+      "max_rain_1h": {
+        "name": "Heaviest rain last hour"
+      },
+      "weather_warning": {
+        "name": "Weather warning",
+        "state": {
+          "none": "None",
+          "warning": "Warning",
+          "alert": "Alert",
+          "severe": "Severe",
+          "danger": "Danger"
+        }
+      },
+      "alert_level": {
+        "name": "Alert level"
+      },
+      "warning_level": {
+        "name": "Warning level"
+      },
+      "danger_level": {
+        "name": "Danger level"
+      }
+    }
+  }
+}

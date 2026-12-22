@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="drop"><path d="M256 4C214 92 76 204 76 330a180 180 0 0 0 360 0C436 204 298 92 256 4Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#drop)">
+    <path d="M0 0H512V512H0Z" fill="#81D4FA"/>
+    <!-- house -->
+    <path d="M178 250V420H334V250L256 180Z" fill="#FFF8E1"/>
+    <path d="M150 262 256 166 362 262" fill="none" stroke="#F4511E" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="231" y="248" width="50" height="50" rx="6" fill="#FFB74D"/>
+    <!-- flood water -->
+    <path d="M36 336q36.7-38 73.3 0t73.4 0 73.3 0 73.3 0 73.4 0 73.3 0V512H36Z" fill="#29B6F6"/>
+    <path d="M0 388q36.7-38 73.3 0t73.4 0 73.3 0 73.3 0 73.4 0 73.3 0 73.3 0V512H0Z" fill="#1E88E5"/>
+    <path d="M36 440q36.7-38 73.3 0t73.4 0 73.3 0 73.3 0 73.4 0 73.3 0V512H36Z" fill="#0D47A1"/>
+  </g>
+</svg>
