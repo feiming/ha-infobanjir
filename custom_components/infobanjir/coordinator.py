@@ -1,4 +1,4 @@
-"""Data coordinator for Public Infobanjir."""
+"""Data coordinator for InfoBanjir."""
 from __future__ import annotations
 
 import asyncio

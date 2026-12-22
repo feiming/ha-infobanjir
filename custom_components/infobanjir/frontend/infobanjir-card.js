@@ -1,9 +1,9 @@
 /*
- * Infobanjir card — river levels, rainfall and MET Malaysia weather warnings.
- * Shipped with the Public Infobanjir integration, which loads this file into
+ * InfoBanjir card — river levels, rainfall and MET Malaysia weather warnings.
+ * Shipped with the InfoBanjir integration, which loads this file into
  * Home Assistant automatically. Plain web component: no build step, no imports.
  */
-const CARD_VERSION = "1.0.0";
+const CARD_VERSION = "1.0.1";
 
 const STATUS_ORDER = ["danger", "warning", "alert", "normal", "offline"];
 const STATUS_COLOR = {
@@ -268,7 +268,7 @@ class InfobanjirCard extends HTMLElement {
 
   setConfig(config) {
     this._config = {
-      title: "Infobanjir",
+      title: "InfoBanjir",
       show_warnings: true,
       show_rivers: true,
       show_rain: true,
@@ -311,7 +311,7 @@ class InfobanjirCard extends HTMLElement {
     if (cfg.title) parts.push(`<div class="title"><ha-icon icon="mdi:waves"></ha-icon>${esc(cfg.title)}</div>`);
 
     if (!data.level.length && !data.rain.length && !data.warn.length && !data.groups.length) {
-      parts.push(`<div class="section empty">No Infobanjir sensors found. Add the Public Infobanjir integration under Settings → Devices &amp; services.</div>`);
+      parts.push(`<div class="section empty">No InfoBanjir sensors found. Add the InfoBanjir integration under Settings → Devices &amp; services.</div>`);
     }
 
     if (cfg.show_warnings && data.groups.some((g) => this._hasWarnSensor(g))) {
@@ -491,7 +491,7 @@ class InfobanjirCardEditor extends HTMLElement {
         selector: {
           select: {
             mode: "dropdown",
-            options: [{ value: "", label: "All Infobanjir groups" }, ...groups.map((g) => ({ value: g.entry, label: g.name }))],
+            options: [{ value: "", label: "All InfoBanjir groups" }, ...groups.map((g) => ({ value: g.entry, label: g.name }))],
           },
         },
       },
@@ -533,7 +533,7 @@ class InfobanjirCardEditor extends HTMLElement {
     }
     this._form.hass = this._hass;
     this._form.schema = this._schema();
-    this._form.data = { show_warnings: true, show_rivers: true, show_rain: true, only_alerts: false, max_rows: 8, entry_id: "", title: "Infobanjir", ...this._config };
+    this._form.data = { show_warnings: true, show_rivers: true, show_rain: true, only_alerts: false, max_rows: 8, entry_id: "", title: "InfoBanjir", ...this._config };
   }
 }
 
@@ -543,8 +543,8 @@ if (!customElements.get("infobanjir-card")) {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "infobanjir-card",
-    name: "Infobanjir",
-    description: "River levels, rainfall and MET Malaysia weather warnings from your Public Infobanjir stations.",
+    name: "InfoBanjir",
+    description: "River levels, rainfall and MET Malaysia weather warnings from your InfoBanjir stations.",
     preview: true,
     documentationURL: "https://publicinfobanjir.water.gov.my/",
   });

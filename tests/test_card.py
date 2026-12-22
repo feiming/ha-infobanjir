@@ -48,7 +48,7 @@ async def test_card_is_served_and_loaded(hass, aioclient_mock, hass_client):
     urls = list(hass.data[DATA_EXTRA_MODULE_URL].urls)
     print(urls)
     assert len(urls) == 1
-    assert urls[0].startswith("/infobanjir/infobanjir-card.js?v=1.0.0-")
+    assert urls[0].startswith("/infobanjir/infobanjir-card.js?v=1.0.1-")
     client = await hass_client()
     resp = await client.get("/infobanjir/infobanjir-card.js")
     assert resp.status == 200

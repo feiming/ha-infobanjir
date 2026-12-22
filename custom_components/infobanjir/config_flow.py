@@ -98,7 +98,7 @@ def _locations_schema(data: InfobanjirData, states: list[str], current: dict) ->
 
 
 def _title(states: list[str]) -> str:
-    return "Infobanjir – " + ", ".join(STATES[s] for s in states)
+    return "InfoBanjir – " + ", ".join(STATES[s] for s in states)
 
 
 async def _load(hass: HomeAssistant, states: list[str]) -> InfobanjirData:

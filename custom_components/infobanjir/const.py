@@ -1,4 +1,4 @@
-"""Constants for the Public Infobanjir integration."""
+"""Constants for the InfoBanjir integration."""
 from datetime import timedelta
 
 DOMAIN = "infobanjir"

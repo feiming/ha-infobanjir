@@ -1,9 +1,9 @@
-# Public Infobanjir for Home Assistant
+# InfoBanjir for Home Assistant
 
 Malaysia's river levels, rainfall and weather warnings in Home Assistant, with a dashboard card included.
 
 <p align="center">
-  <img src="docs/card.png" width="800" alt="The Infobanjir card in light and dark themes, showing a thunderstorm warning, river levels with a 7-day graph, and rainfall">
+  <img src="docs/card.png" width="800" alt="The InfoBanjir card in light and dark themes, showing a thunderstorm warning, river levels with a 7-day graph, and rainfall">
 </p>
 
 - **River levels** for stations in every state that publishes them, with their Alert, Warning and Danger levels
@@ -23,7 +23,7 @@ Needs Home Assistant 2026.2 or newer.
 
 1. In HACS, open **⋮ → Custom repositories**.
 2. Add `https://github.com/feiming/ha-infobanjir` with the type **Integration**.
-3. Install **Public Infobanjir** and restart Home Assistant.
+3. Install **InfoBanjir** and restart Home Assistant.
 
 ### Manual
 
@@ -31,7 +31,7 @@ Copy `custom_components/infobanjir` into your `/config/custom_components/` folde
 
 ## Set up
 
-1. Go to **Settings → Devices & services → Add integration** and choose **Public Infobanjir**.
+1. Go to **Settings → Devices & services → Add integration** and choose **InfoBanjir**.
 2. Pick one or more states.
 3. Pick what to follow, in any mix:
    - **Rivers** (every station on that river) or single river stations
@@ -42,7 +42,7 @@ Start small: a whole state can create hundreds of sensors. Use **Configure** to 
 
 ## Dashboard card
 
-The card comes with the integration, so there is nothing else to download. Refresh your browser after adding the integration, then edit a dashboard, choose **Add card** and search for **Infobanjir**. Or choose **Manual** and paste:
+The card comes with the integration, so there is nothing else to download. Refresh your browser after adding the integration, then edit a dashboard, choose **Add card** and search for **InfoBanjir**. Or choose **Manual** and paste:
 
 ```yaml
 type: custom:infobanjir-card
@@ -52,7 +52,7 @@ Rivers above normal and the heaviest rain are listed first. Tap a river for its 
 
 | Option | Default | What it does |
 |---|---|---|
-| `title` | `Infobanjir` | Card title. Use `""` to hide it |
+| `title` | `InfoBanjir` | Card title. Use `""` to hide it |
 | `show_warnings` | `true` | Show weather warnings |
 | `show_rivers` | `true` | Show river levels |
 | `show_rain` | `true` | Show rainfall |

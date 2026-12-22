@@ -1,4 +1,4 @@
-# Infobanjir dashboard card — works for whatever states/rivers/stations you picked.
+# InfoBanjir dashboard card — works for whatever states/rivers/stations you picked.
 # Dashboard → Edit → Add card → Manual → paste.
 type: markdown
 title: 🌊 River water level
@@ -7,7 +7,7 @@ content: |
   {% set rank = ['danger','warning','alert','normal','offline'] %}
   {% set lv = integration_entities('infobanjir') | select('search', '_water_level$') | list %}
   {% if lv | count == 0 %}
-  <ha-alert alert-type="info">No Infobanjir stations yet. Add the integration under Settings → Devices & services.</ha-alert>
+  <ha-alert alert-type="info">No InfoBanjir stations yet. Add the integration under Settings → Devices & services.</ha-alert>
   {% else %}
   {% set above = lv | select('is_state_attr', 'status', 'alert') | list
                + lv | select('is_state_attr', 'status', 'warning') | list
@@ -37,7 +37,7 @@ content: |
   {% set rank = ['very_heavy','heavy','moderate','light','none','offline'] %}
   {% set rt = integration_entities('infobanjir') | select('search', '_rainfall_today$') | list %}
   {% if rt | count == 0 %}
-  <ha-alert alert-type="info">No rain gauges yet. Choose some under Settings → Devices & services → Public Infobanjir → Configure.</ha-alert>
+  <ha-alert alert-type="info">No rain gauges yet. Choose some under Settings → Devices & services → InfoBanjir → Configure.</ha-alert>
   {% else %}
   {% set wet = rt | reject('is_state_attr', 'intensity', 'none') | reject('is_state_attr', 'intensity', 'offline') | list %}
   {% if wet | count == 0 %}

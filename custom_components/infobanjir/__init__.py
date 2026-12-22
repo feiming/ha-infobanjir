@@ -1,4 +1,4 @@
-"""Public Infobanjir river levels, rainfall and weather warnings for Home Assistant."""
+"""InfoBanjir: river levels, rainfall and weather warnings for Home Assistant."""
 from __future__ import annotations
 
 from hashlib import sha256

@@ -59,7 +59,7 @@ async def _setup(hass, aioclient_mock):
         },
     )
     assert r["type"] is FlowResultType.CREATE_ENTRY, r
-    assert r["title"] == "Infobanjir – W.P. Kuala Lumpur, Johor"
+    assert r["title"] == "InfoBanjir – W.P. Kuala Lumpur, Johor"
     await hass.async_block_till_done()
     return r["result"]
 
@@ -141,7 +141,7 @@ async def test_options_change_removes_old(hass: HomeAssistant, aioclient_mock) -
     )
     assert r["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert entry.title == "Infobanjir – Johor"
+    assert entry.title == "InfoBanjir – Johor"
     reg = er.async_get(hass)
     ents = sorted(e.entity_id for e in er.async_entries_for_config_entry(reg, entry.entry_id))
     print(ents)
